@@ -1,33 +1,32 @@
-const CACHE_NAME = 'rick-morty-v1';
-const urlsToCache = [
-  './',
-  './index.html',
-  './app.js',
-  'https://rickandmortyapi.com/api/character',
-  'https://rickandmortyapi.com/api/episode'
-];
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitario 2048</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Solitario 2048</h1>
+        <div class="score-board">Puntos: <span id="score">0</span></div>
+        <button id="restart-btn">Reiniciar</button>
+    </header>
 
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-        .then(cache => cache.addAll(urlsToCache))
-    );
-});
+    <main class="game-container">
+        <div class="deck-area">
+            <h3>Siguiente Carta:</h3>
+            <div id="current-card" class="card"></div>
+        </div>
+        
+        <div class="board" id="board">
+            <div class="column" data-col="0"></div>
+            <div class="column" data-col="1"></div>
+            <div class="column" data-col="2"></div>
+            <div class="column" data-col="3"></div>
+        </div>
+    </main>
 
-self.addEventListener('fetch', event => {
-    event.respondWith(
-        caches.match(event.request)
-        .then(response => {
-            // Devuelve el archivo en caché si existe, si no, hace la petición a la red
-            return response || fetch(event.request).then(fetchRes => {
-                return caches.open(CACHE_NAME).then(cache => {
-                    cache.put(event.request, fetchRes.clone());
-                    return fetchRes;
-                });
-            });
-        }).catch(() => {
-            // Plan de contingencia si no hay red ni caché
-            console.log("No hay conexión a internet y el recurso no está en caché.");
-        })
-    );
-});
+    <script src="game.js"></script>
+</body>
+</html>
