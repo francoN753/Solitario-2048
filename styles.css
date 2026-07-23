@@ -15,9 +15,14 @@ header { margin: 20px 0; text-align: center; }
     display: flex; justify-content: center; align-items: center;
     font-weight: bold; font-size: 20px; margin-top: 5px; color: #776e65;
 }
-/* Colores por valor */
-.card[data-value="2"] { background-color: #eee4da; }
-.card[data-value="4"] { background-color: #ede0c8; }
-.card[data-value="8"] { background-color: #f2b179; color: white; }
-.card[data-value="16"] { background-color: #f59563; color: white; }
-.card[data-value="2048"] { background-color: #edc22e; color: white; box-shadow: 0 0 10px #edc22e; }
+/* Los colores por defecto se eliminaron ya que se usan las imágenes de cartas */
+
+.deck-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#current-card {
+    width: 70px;
+    margin: 10px auto;
+}

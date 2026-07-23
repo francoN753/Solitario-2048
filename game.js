@@ -20,15 +20,23 @@ function initGame() {
 
 function generateNewCard() {
     currentCardValue = cardValues[Math.floor(Math.random() * cardValues.length)];
-    currentCardEl.textContent = currentCardValue;
     currentCardEl.setAttribute('data-value', currentCardValue);
+    
+    // Cargar imagen de la carta (2^1 = carta1, 2^2 = carta2, etc.)
+    const power = Math.log2(currentCardValue);
+    currentCardEl.style.backgroundImage = `url('cartas/cartas/carta${power}.png')`;
+    currentCardEl.style.backgroundSize = '100% 100%';
+    currentCardEl.style.backgroundRepeat = 'no-repeat';
+    currentCardEl.style.backgroundPosition = 'center';
+    currentCardEl.textContent = ''; // Limpiar el texto
 }
 
 function processDrop(colIndex) {
     let col = columns[colIndex];
 
     if (col.length >= maxCardsPerColumn) {
-        alert("¡Columna llena! Fin del juego.");
+        alert("¡Perdiste! El juego se reiniciará.");
+        initGame();
         return;
     }
 
@@ -73,8 +81,16 @@ function renderBoard() {
         columns[index].forEach(val => {
             const card = document.createElement('div');
             card.className = 'card';
-            card.textContent = val;
             card.setAttribute('data-value', val);
+            
+            // Cargar imagen
+            const power = Math.log2(val);
+            card.style.backgroundImage = `url('cartas/cartas/carta${power}.png')`;
+            card.style.backgroundSize = '100% 100%';
+            card.style.backgroundRepeat = 'no-repeat';
+            card.style.backgroundPosition = 'center';
+            card.textContent = '';
+            
             colEl.appendChild(card);
         });
     });
